@@ -53,7 +53,6 @@ In future, much more will be added to this project. but for now, this is what si
 #### Todo:
 - user dropdown menu in nav bar
 - user settings page
-- **SECURITY**: remove setup page (way to many possible security breaches!)
 - reset password on user page
 - profile picture (maybe base64 coded idk at the time)
 - more themes !!
