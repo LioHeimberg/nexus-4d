@@ -17,39 +17,11 @@ const App = {
             console.log('Showing dashboard');
             this.showDashboard();
         } else {
-            console.log('Not authenticated, checking admin');
-            const adminExists = await this.checkAdminExists();
-            console.log('Admin exists:', adminExists);
-            if (adminExists) {
-                console.log('Showing login');
-                this.showLogin();
-            } else {
-                console.log('Showing setup');
-                this.showSetup();
-            }
+            console.log('Showing login');
+            this.showLogin();
         }
         
         this.setupEventListeners();
-    },
-    
-    async checkAdminExists() {
-        try {
-            const response = await fetch(`${API_BASE_URL}/check_admin.php`);
-            const data = await response.json();
-            return data.admin_exists;
-        } catch (error) {
-            console.error('Error checking admin status:', error);
-            return false;
-        }
-    },
-    
-    async showSetup() {
-        document.getElementById('setup-page').classList.remove('hidden');
-        document.getElementById('setup-page').classList.add('active');
-        document.getElementById('login-page').classList.add('hidden');
-        document.getElementById('dashboard').classList.add('hidden');
-        document.body.classList.remove('dashboard-active');
-        Notification.hide();
     },
     
     async showLogin() {
