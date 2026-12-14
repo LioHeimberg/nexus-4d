@@ -25,7 +25,6 @@ const App = {
     },
     
     async showLogin() {
-        document.getElementById('setup-page').classList.add('hidden');
         document.getElementById('login-page').classList.remove('hidden');
         document.getElementById('login-page').classList.add('active');
         document.getElementById('dashboard').classList.add('hidden');
@@ -35,19 +34,15 @@ const App = {
     
     async showDashboard() {
         console.log('showDashboard called');
-        const setupPage = document.getElementById('setup-page');
         const loginPage = document.getElementById('login-page');
         const dashboard = document.getElementById('dashboard');
-        console.log('Setup page:', setupPage, 'hidden class:', setupPage.classList.contains('hidden'));
         console.log('Login page:', loginPage, 'hidden class:', loginPage.classList.contains('hidden'));
         console.log('Dashboard:', dashboard, 'hidden class:', dashboard.classList.contains('hidden'));
         
-        setupPage.classList.add('hidden');
         loginPage.classList.add('hidden');
         dashboard.classList.remove('hidden');
         document.body.classList.add('dashboard-active');
         
-        console.log('After - Setup page hidden:', setupPage.classList.contains('hidden'));
         console.log('After - Login page hidden:', loginPage.classList.contains('hidden'));
         console.log('After - Dashboard hidden:', dashboard.classList.contains('hidden'));
         
@@ -236,23 +231,6 @@ const App = {
                 dropdown.classList.remove('active');
                 toggle.setAttribute('aria-expanded', 'false');
                 toggle.focus();
-            }
-        });
-
-        document.getElementById('setup-form').addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            const email = document.getElementById('admin-email').value;
-            const password = document.getElementById('admin-password').value;
-            const firstName = document.getElementById('admin-firstname').value;
-            const lastName = document.getElementById('admin-lastname').value;
-            
-            try {
-                await AuthManager.setupAdmin(email, password, firstName, lastName);
-                this.showDashboard();
-                Notification.hide();
-            } catch (error) {
-                Notification.show(error.message, 'error');
             }
         });
     },

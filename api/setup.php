@@ -64,7 +64,7 @@ try {
         'message' => 'Setup successful',
         'user' => $user,
         'token' => $token,
-        'expires_at' => $expiresAt
+
     ]);
     
 } catch (PDOException $e) {

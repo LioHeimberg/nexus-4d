@@ -2,34 +2,6 @@ import { AppState } from '../utils/state.js';
 import { API_BASE_URL } from '../utils/constants.js';
 
 const AuthManager = {
-    async setupAdmin(email, password, firstName, lastName) {
-        try {
-            const response = await fetch(`${API_BASE_URL}/setup.php`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({ email, password, first_name: firstName, last_name: lastName })
-            });
-            
-            const data = await response.json();
-            
-            if (!response.ok) {
-                throw new Error(data.message || 'Setup failed');
-            }
-            
-            AppState.user = data.user;
-            AppState.token = data.token;
-            
-            localStorage.setItem('nexus4d_token', data.token);
-            localStorage.setItem('nexus4d_user', JSON.stringify(data.user));
-            
-            return data;
-        } catch (error) {
-            throw error;
-        }
-    },
-    
     async login(email, password) {
         try {
             const response = await fetch(`${API_BASE_URL}/login.php`, {
